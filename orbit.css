@@ -1,0 +1,51 @@
+body:has(#mission[open]){overflow:hidden}
+#mission{position:fixed;margin:auto;isolation:isolate;width:min(96vw,990px);max-width:96vw;max-height:94dvh;border:1px solid #4b5082;border-radius:24px;padding:0;color:#f3f4ff;background:radial-gradient(ellipse at 50% 62%,#242968 0,#101338 41%,#080a1d 80%);text-align:center}
+#mission::backdrop{background:#030412d9;backdrop-filter:blur(7px)}
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}
+.sky i{position:absolute;background:#c5caff;width:2px;height:2px;border-radius:50%}
+.sky:after{content:'';position:absolute;top:83%;left:-25%;width:150%;height:93%;border-radius:50%;box-shadow:0 -3px 10px #7da5ff8a,0 -10px 75px #474cef88,inset 0 9px 32px #273881;background:#090c24;border-top:1px solid #9db6ff}
+.dismiss{position:absolute;top:10px;right:12px;width:38px;height:38px;font-size:26px;z-index:3}
+.message{padding:clamp(44px,7vh,78px) 14px 0}
+.message h2{font-size:clamp(25px,5vw,56px);line-height:1.1}
+.message p{color:#b4bdff;font-size:clamp(17px,2vw,23px);margin-top:12px}
+.orbit{position:relative;overflow:hidden;display:grid;place-items:center;padding:clamp(35px,6vh,70px) 0}
+.sat{width:91%;display:grid;grid-template-columns:41% 18% 41%;align-items:center;perspective:1000px}
+.bus{width:100%;filter:drop-shadow(0 4px 16px #060a27)}
+.wing{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#7889c5;padding:4px;border:2px solid #bec9ff;border-radius:4px;box-shadow:0 0 21px #525fee44}
+.port{transform-origin:right center}
+.starboard{transform-origin:left center}
+.cell{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#b8c8ff;background:linear-gradient(#647aff30 1px,transparent 1px),linear-gradient(90deg,#647aff30 1px,transparent 1px),linear-gradient(135deg,#202964,#141c51);background-size:25% 20%,25% 20%,100%}
+.cell img{width:100%;height:100%;object-fit:cover;min-height:0}
+.cell svg{width:24%;max-width:38px}.cell span{font:clamp(8px,1.1vw,12px) monospace;text-transform:uppercase;letter-spacing:.08em}
+.carrier{position:absolute;width:16%;opacity:0}.carrier svg{width:100%;overflow:visible}
+.galleryActions{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 10px 38px}
+.galleryActions button{font:15px Arial;padding:13px 18px;color:#d7dbff;border-radius:30px}
+.galleryActions .return{background:#aab4ff;color:#10142c}
+.galleryActions button:hover{box-shadow:0 0 0 1px #9cafff}
+@media(max-width:550px){.sat{width:96%}.wing{gap:2px;padding:2px;border-width:1px}.galleryActions{gap:5px}.galleryActions button{padding:11px;font-size:13px}.cell span{letter-spacing:0}.message h2{font-size:6.6vw}}
+
+.play .carrier{animation:release 1.75s ease-in-out both}
+.play .sat{animation:separate 1.25s .67s ease-out both}
+.play .wing{animation:unfold 1.2s 1.72s cubic-bezier(.22,.74,.25,1) both}
+.play .starboard{animation-delay:1.85s}
+.play .message{animation:reveal .65s 2.45s ease-out both}
+@keyframes release{0%{opacity:1;transform:translateX(-420%)}43%{opacity:1;transform:translateX(12%)}95%{opacity:1}100%{opacity:0;transform:translateX(450%)}}
+@keyframes separate{0%{opacity:0;transform:translateX(-2%) scale(.09) rotate(-30deg)}20%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes unfold{0%{opacity:0;transform:rotateY(90deg) scaleX(.08)}20%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.track .ship{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;background:none;z-index:2;opacity:1;cursor:pointer}
+.track .ship:disabled{cursor:default}
+.track .ship svg{position:static;width:40px;transform:none;transition:none}
+.track .ship:not(:disabled){background:#6474ff1f;box-shadow:0 0 0 1px #829aff66,0 0 16px #697cff66}
+.track .ship:not(:disabled):hover{box-shadow:0 0 0 2px #b7c6ff,0 0 20px #697cff99}
+.ship.ready:before{content:"";position:absolute;inset:0;border:1px solid #abbfff;border-radius:50%;animation:ring 1.7s infinite}
+@keyframes ring{to{opacity:0;transform:scale(1.45)}}
+.flight{padding:0 24px 0 36px}
+.track .trail{transition:none}
+.jet,.jet .flare,.jet .plume{animation:none!important;transform:none!important}
+.carrier svg{overflow:visible}
+#mission{width:min(94vw,820px)}
+@media(max-width:800px){.flight{height:50px}}
+
+#mission .wing .cell{min-width:0;overflow:hidden;position:relative}#mission .cell img{position:absolute;inset:0}

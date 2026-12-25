@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezekiel De Guzman — Portfolio</title>
+<meta name="description" content="Ezekiel De Guzman's electrical and aerospace portfolio at UH Mānoa. Explore CubeSat solar panels, rover avionics and NASA Ames projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ezekiel De Guzman | Electrical / Aerospace">
+<meta property="og:description" content="CubeSat solar panels, rover avionics and my work at NASA Ames.">
+<meta property="og:image" content="https://esackiel.github.io/ezekieldeguzman/sat0.webp">
+<meta property="og:image:alt" content="Ezekiel De Guzman standing beside the NASA logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://esackiel.github.io/ezekieldeguzman/sat0.webp">
+<meta name="twitter:image:alt" content="Ezekiel De Guzman standing beside the NASA logo">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090f;color:#f3f2fc;font:16px Arial,sans-serif;--v:#9a9eff;--rule:#2c2f40;color-scheme:dark}
+.wrap{max-width:1280px;padding-inline:clamp(20px,5vw,64px);margin:auto}
+.line{border-bottom:1px solid var(--rule)}
+.flex,nav,.tags,.filters{display:flex;align-items:center;justify-content:space-between;gap:22px}
+small,nav,.tags,.filters,.frame span,.micro{font:12px/1.5 Consolas,'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase}
+.meta{height:36px;color:#9397b2;font-size:10px}.meta span:nth-child(2){color:var(--v)}
+header .flex{min-height:68px}.brand{font-size:20px;letter-spacing:-.045em;font-weight:700}
+a,button{color:inherit;text-decoration:none}button{cursor:pointer;background:none;font:inherit;border:none;letter-spacing:inherit;text-transform:inherit}
+a:hover,button:hover,nav a.active,.accent{color:var(--v)}
+nav a{padding:12px 0}nav a.active{box-shadow:inset 0 -1px var(--v)}
+.hero{display:grid;grid-template-columns:.92fr 1.15fr;align-items:center;gap:4vw;padding-block:clamp(40px,6vw,80px) clamp(40px,5vw,64px)}
+h1,h2,h3,figure,p{margin:0}h1{font-size:clamp(48px,6.4vw,84px);line-height:.95;letter-spacing:-.066em;font-weight:800}
+.tags{justify-content:start;flex-wrap:wrap;gap:8px 14px;margin-top:26px;color:#b7bad0;font-size:11px}
+.tags span+span:before{content:'⁄';margin-right:14px;color:var(--v)}
+.frame{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 67% 33%,#252662 0,transparent 58%),linear-gradient(135deg,#0b1228,#0a1939 65%,#0f1228);aspect-ratio:3/2;display:grid;place-items:center;color:#b4b9ff;border:1px solid #34395a;border-radius:3px}
+.hero .frame{aspect-ratio:4/5}
+.frame:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#b7c4ff0a 1px,transparent 1px),linear-gradient(90deg,#b7c4ff0a 1px,transparent 1px);background-size:36px 36px}
+.frame svg{width:92%;height:92%;position:absolute;transition:transform .4s}
+.frame span{position:absolute;left:18px;bottom:17px;font-size:10px}
+.frame i{position:absolute;font:18px monospace;color:#a8adff;line-height:1}
+.frame i:nth-child(1){top:8px;left:9px}.frame i:nth-child(2){top:8px;right:9px}.frame i:nth-child(3){bottom:9px;right:9px}
+.frame em{position:absolute;top:17px;right:30px;font:11px monospace;color:#adafdb}
+.frame:nth-child(even),.tile:nth-child(even) .frame{background-color:#0b1d36}
+section{border-top:1px solid #83859d;padding:16px 0 76px}
+h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.045em}small,.micro{color:#a4a8bf}
+.filters{justify-content:start;flex-wrap:wrap;gap:8px;margin:26px 0}
+.filters button{border:1px solid #34364c;padding:9px 14px;border-radius:3px}
+.filters [aria-pressed=true]{background:#9fa4ff;color:#0c0e24;border-color:#9fa4ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px}
+.tile:hover svg{transform:scale(1.08)}.tile small{display:block;margin:16px 0 6px;font-size:11px}
+h3{font-size:22px;letter-spacing:-.035em}a.tile h3:after{content:'↗';float:right;color:var(--v)}
+footer{padding:26px 0 40px;border-top:1px solid var(--rule)}
+.page{padding:70px 0 40px}.page h1{margin:24px 0 32px}.page p,.hero p{font:19px/1.6 Arial;color:#c1c4d7;max-width:660px;margin:22px 0}
+article{max-width:850px;margin:0 auto 80px}article .frame{margin:30px 0}
+#contact{padding-block:54px}#contact a{display:inline-block;font-size:clamp(19px,4vw,52px);letter-spacing:-.05em;margin-top:22px}
+@media(max-width:840px){.hero{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr 1fr}h1{font-size:clamp(46px,11vw,80px)}nav{gap:13px;font-size:11px}.meta span:first-child{display:none}}
+@media(max-width:610px){.grid{grid-template-columns:1fr}header .flex{align-items:start;flex-direction:column;gap:4px;padding-top:16px}nav{width:100%;gap:6px;font-size:10px}.flex{flex-wrap:wrap;gap:8px}.tags{font-size:10px;gap:6px}.tags span+span:before{margin-right:6px}.filters button{padding:8px;font-size:11px}.meta{font-size:9px}.page{padding-top:40px}}
+
+body{background:radial-gradient(ellipse 52% 600px at 76% 270px,#101840aa,transparent),#09090f}
+header .flex{min-height:82px}.brand{display:flex;align-items:center;gap:8px;font-size:23px}nav,.filters{font:15px Arial;text-transform:none;letter-spacing:0}nav{gap:30px}nav a.active{box-shadow:none}nav a:last-child{border:1px solid #585683;padding:10px 18px;border-radius:30px}nav a:last-child:after{content:' ↗';color:var(--v)}
+.hero{grid-template-columns:1.25fr 1fr;padding:64px 0 74px}
+.hero h1{font-size:clamp(55px,7.1vw,98px);line-height:.99}.hero h1 span{color:var(--v)}
+.city{display:flex;align-items:center;gap:10px;margin-bottom:23px}.city:before{content:'';background:var(--v);width:7px;height:7px;border-radius:100%;box-shadow:0 0 13px #726ffd}
+.hero .intro{font-size:clamp(16px,1.48vw,21px);margin:22px 0 0;color:#d5d7e9}.intro span{color:#9295b4}
+.jump{display:inline-flex;gap:24px;background:#a3a8ff;color:#0f1128;border-radius:40px;padding:14px 22px;margin-top:28px;font-weight:bold;font-size:14px}.jump:hover{color:#09090f;background:#c8caff}
+.hero .frame{aspect-ratio:1;border-radius:50%;width:90%;margin:auto;border:1px solid #5d65b9;box-shadow:0 0 0 12px #0f1532,0 0 0 13px #2f3359,0 0 80px #3945bd22}
+.hero .frame svg{width:91%;height:91%}.hero .frame span{left:50%;transform:translateX(-50%);bottom:11%;white-space:nowrap;background:#0a0f26d9;padding:5px 12px;border-radius:20px}
+.frame{border-radius:16px;aspect-ratio:1.68}.frame i,.frame em{display:none}
+.tile:nth-child(3n+2) .frame{background:radial-gradient(ellipse at 25% 45%,#153974,#0a1226)}
+.tile:nth-child(3n+3) .frame{background:radial-gradient(ellipse at 75% 75%,#332d70,#0e1128)}
+.tile .frame span{left:16px;bottom:12px;color:#abadd4}
+section{border-color:var(--rule);padding-top:32px}.filters button{border-radius:28px;padding:8px 17px}.filters [aria-pressed=true]{background:#212249;color:#c4c4ff;border-color:#6766b2}
+#work h2{letter-spacing:-.055em}#total{color:var(--v)}.tile h3{font-size:21px;line-height:1.2}
+@media(max-width:840px){.hero{grid-template-columns:1fr;gap:56px;padding-top:40px}.hero h1{font-size:clamp(48px,12vw,84px)}.hero .frame{max-width:390px}nav{gap:16px;font-size:14px}}
+@media(max-width:610px){nav{gap:5px;font-size:13px}nav a:last-child{padding:7px 9px}.filters button{font-size:13px;padding:7px 11px}header .flex{padding-bottom:8px}.hero{padding-bottom:55px}}
+</style><link rel="stylesheet" href="home.css">
+<div class="line"><div class="wrap flex meta micro"><span>Ezekiel De Guzman</span><span>Portfolio · Rev 2026.2</span><span>Honolulu, HI · UH Mānoa</span></div></div>
+<header class="line"><div class="wrap flex"><div class="flight" role="progressbar" aria-label="Portfolio tabs visited" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="track"><div class="trail"></div><div class="nodes"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 42 28" aria-hidden="true"><path fill="#838bff" d="M15 10L9 2Q20 1 26 10V18Q20 27 9 26L15 18Z"/><path fill="#e5e8ff" d="M12 9Q29 3 40 14Q29 25 12 19Z"/><circle cx="27" cy="14" r="4" fill="#3845a5" stroke="#9baaff"/><g class="jet"><path class="plume" fill="#626bff" d="M12 8 Q4 6 -11 14 Q1 21 12 20Z"/><path class="flare" fill="#a4beff" d="M12 10 Q7 9 -7 14 Q7 19 12 18Z"/><path fill="#eef3ff" d="M12 12L2 14L12 16Z"/></g></svg></div></div><nav><a href="#home">Home</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#beyond">Beyond</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<div id="circuits" aria-hidden="true"></div><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<clipPath id="roseMark" clipPathUnits="objectBoundingBox">
+<path d="M.24 .244 L.408 .14 V.813 L.24 .711 Z M.435 .138 L.645 .216 V.419 L.435 .465 Z M.444 .49 L.607 .455 L.842 .814 H.651 Z"/>
+</clipPath>
+<clipPath id="nasaMark" clipPathUnits="objectBoundingBox">
+<circle cx=".464" cy=".496" r=".39"/>
+<path d="M.74 .324 Q.911 .233 .973 .14 Q.93 .263 .78 .38 Z M.33 .68 L.13 .849 L.132 .833 L.32 .667 Z M.14 .534 L.024 .613 L.03 .616 L.14 .563Z"/>
+</clipPath>
+</defs></svg><main class="wrap" id="main" tabindex="-1"></main>
+
+<dialog id="mission" aria-labelledby="success">
+<button class="dismiss" aria-label="Close satellite gallery">×</button>
+<div class="sky"></div>
+<div class="message"><h2 id="success">Mission accomplished</h2><p>Thanks for exploring.</p></div>
+<div class="orbit">
+<div class="carrier" aria-hidden="true"></div>
+<div class="sat">
+<div class="wing port"></div>
+<svg class="bus" viewBox="0 0 140 200" aria-label="CubeSat" role="img">
+<defs><linearGradient id="alloy"><stop stop-color="#626c94"/><stop offset=".28" stop-color="#eff2ff"/><stop offset=".64" stop-color="#93a0c6"/><stop offset="1" stop-color="#525d84"/></linearGradient>
+<radialGradient id="glass"><stop stop-color="#141533"/><stop offset=".6" stop-color="#30317c"/><stop offset=".85" stop-color="#121939"/><stop offset="1" stop-color="#737ae7"/></radialGradient></defs>
+<path d="M46 52L22 9M94 52L118 9M70 47V18" stroke="#d1dcff" stroke-width="3"/>
+<path d="M0 100H140" stroke="url(#alloy)" stroke-width="14"/>
+<rect x="19" y="42" width="102" height="119" rx="6" fill="url(#alloy)"/>
+<rect x="26" y="49" width="88" height="105" rx="3" fill="#252945" stroke="#111328" stroke-width="3"/>
+<path d="M35 55V148M105 55V148" stroke="#d5b582" stroke-width="4"/>
+<circle cx="70" cy="91" r="31" fill="#11152b" stroke="url(#alloy)" stroke-width="5"/>
+<circle cx="70" cy="91" r="23" fill="url(#glass)"/><ellipse cx="62" cy="82" rx="7" ry="4" fill="#c7ccff" opacity=".65"/>
+<path d="M48 136H77" stroke="#909cc5" stroke-width="5" stroke-dasharray="3 2"/>
+<circle cx="90" cy="136" r="4" fill="#80f7ea"/>
+<path d="M42 161V169H98V161" fill="#767fa1"/></svg>
+<div class="wing starboard"></div>
+</div></div>
+<div class="galleryActions"><button class="replay">Replay Deployment</button><button class="return">Back to Portfolio</button></div>
+</dialog>
+<link rel="stylesheet" href="orbit.css">
+<script src="orbit.js"></script><link rel="stylesheet" href="stories.css"><dialog id="photoView"><form method="dialog"><button aria-label="Close photo">×</button></form><img alt=""><p></p></dialog><script src="stories.js"></script><script src="work.js"></script></html>
