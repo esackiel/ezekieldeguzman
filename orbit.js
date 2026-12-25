@@ -46,6 +46,7 @@ panelPhotos.forEach((photo,i)=>{
  cell.className='cell'
  if(photo){
   const img=new Image()
+  img.loading='lazy'
   img.src=photo.src
   img.alt=photo.alt
   img.style.objectPosition='50% '+photo.y+'%'
@@ -63,7 +64,15 @@ function deploy(){
  void mission.offsetWidth
  mission.classList.add('play')
 }
-let start=0,from=0,target=0,position=0,previousCount=0
+let start=0,from=0,target=0,position=0,previousCount=0,deployUnlocked=false
+function unlockDeploy(){
+ deployUnlocked=true
+ if(launch.disabled){
+  launch.disabled=false
+  launch.classList.add('ready')
+  launch.title='Click to deploy satellite'
+ }
+}
 const jets=document.querySelectorAll('.jet')
 function advance(count){
  if(count===previousCount)return
@@ -80,7 +89,7 @@ function motion(now){
  const thrust=from===target?0:Math.sin(Math.PI*t)
  launch.style.left=position+'%'
  trail.style.width=position+'%'
- if(t===1&&previousCount===6&&launch.disabled){
+ if(((t===1&&previousCount===6)||deployUnlocked)&&launch.disabled){
    launch.disabled=false
    launch.classList.add('ready')
    launch.title='Click to deploy satellite'

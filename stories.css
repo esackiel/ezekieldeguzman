@@ -10,7 +10,7 @@
 .featured a:first-child img{object-fit:contain}
 .study{max-width:960px;width:100%;padding-top:44px}
 .eyebrow{margin-top:44px;color:var(--v)}
-.study h1{font-size:clamp(39px,5.4vw,75px);margin:14px 0 18px;line-height:1.04}
+.study h1,.study .studyTitle{font-size:clamp(39px,5.4vw,75px);letter-spacing:-.045em;margin:14px 0 18px;line-height:1.04}
 .study .deck{font-size:clamp(19px,2vw,24px);max-width:64ch;line-height:1.5}
 .overview{border-block:1px solid #414361;padding:28px 0;margin:36px 0;display:grid;grid-template-columns:1.15fr 1fr;gap:36px;background:#09091099}
 .study h2{font-size:clamp(28px,3vw,37px)}

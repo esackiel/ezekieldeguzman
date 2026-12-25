@@ -60,67 +60,172 @@ function frame(label,n){
 const visitedTabs=new Set()
 const tabs=['home','work','experience','beyond','about','contact']
 try{for(const t of JSON.parse(sessionStorage.getItem('portfolioTabsSix')||'[]'))if(tabs.includes(t))visitedTabs.add(t)}catch{}
-function recordVisit(tab){
- visitedTabs.add(tabs.includes(tab)?tab:'home')
+const projectAliases={power:'avionics',converter:'pcb',petal:'rascal',outside:'beyond'}
+const sectionTitles={home:'Ezekiel De Guzman. — Portfolio',work:'Selected Work — Portfolio',experience:'Experience — Portfolio',beyond:'Beyond Engineering — Portfolio',about:'About Me — Portfolio',contact:'Get in Touch. — Portfolio'}
+let activeTab='',openProject=null
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
+function markSeen(tab){
+ if(!tabs.includes(tab))return
+ visitedTabs.add(tab)
  try{sessionStorage.setItem('portfolioTabsSix',JSON.stringify([...visitedTabs]))}catch{}
- const meter=document.querySelector('.flight'),count=visitedTabs.size
- advance(count)
- meter.querySelectorAll('.nodes i').forEach((node,i)=>node.classList.toggle('lit',i<count))
-
- meter.title=count===tabs.length?'All tabs visited':'Still to explore: '+tabs.filter(t=>!visitedTabs.has(t)).map(t=>t[0].toUpperCase()+t.slice(1)).join(', ')
+ const meter=document.querySelector('.flight')
+ meter.querySelectorAll('.nodes i').forEach((node,i)=>node.classList.toggle('lit',visitedTabs.has(tabs[i])))
+ meter.title=visitedTabs.size===tabs.length?'All sections seen — click the rocket to deploy satellite':'Still to explore: '+tabs.filter(t=>!visitedTabs.has(t)).map(t=>t[0].toUpperCase()+t.slice(1)).join(', ')
+ if(visitedTabs.size===tabs.length&&typeof unlockDeploy==='function')unlockDeploy()
 }
-function route(){
- const key=(location.hash.slice(1)||'home').replace(/^outside$/,'beyond'),index=projects.findIndex(p=>p[0]===key),main=document.querySelector('main')
- recordVisit(index>=0?'work':key)
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(index>=0?'work':key)))
- if(key==='about'){
- main.innerHTML=`<div class="hero aboutIntro"><div><h1>About Me</h1>
+function setActive(tab){
+ if(!tabs.includes(tab))return
+ markSeen(tab)
+ if(tab===activeTab)return
+ activeTab=tab
+ document.querySelectorAll('nav a').forEach(a=>{
+  const on=a.hash==='#'+tab
+  a.classList.toggle('active',on)
+  if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')
+ })
+ document.title=sectionTitles[tab]
+ advance(tabs.indexOf(tab)+1)
+}
+function scrollToElement(el,smooth=true){
+ if(!el)return
+ el.scrollIntoView({behavior:smooth&&!reducedMotion.matches?'smooth':'auto',block:'start'})
+}
+function goToSection(tab,smooth=true){
+ const el=document.getElementById(tab)
+ if(!el)return
+ setActive(tab)
+ scrollToElement(el,smooth)
+}
+function closeProject(){
+ const panel=document.getElementById('projectPanel')
+ if(panel)panel.remove()
+ document.querySelectorAll('.tile[data-project]').forEach(tile=>tile.setAttribute('aria-expanded','false'))
+ const was=openProject
+ openProject=null
+ return was
+}
+function expandProject(id,options={}){
+ const index=projects.findIndex(p=>p[0]===id)
+ if(index<0)return false
+ if(options.toggle&&openProject===id){closeProject();return true}
+ const tile=document.querySelector('.tile[data-project="'+id+'"]')
+ if(!tile)return false
+ let panel=document.getElementById('projectPanel')
+ if(!panel){panel=document.createElement('div');panel.id='projectPanel';panel.className='projectPanel'}
+ panel.innerHTML=story(index)
+ tile.after(panel)
+ document.querySelectorAll('.tile[data-project]').forEach(t=>t.setAttribute('aria-expanded',String(t===tile)))
+ openProject=id
+ setActive('work')
+ if(options.scroll!==false)requestAnimationFrame(()=>scrollToElement(panel,options.smooth!==false))
+ return true
+}
+function resolveHash(){
+ const raw=(location.hash.slice(1)||'home').toLowerCase()
+ return projectAliases[raw]||raw
+}
+function handleHash(smooth=false){
+ const key=resolveHash()
+ if(projects.some(p=>p[0]===key))expandProject(key,{smooth})
+ else if(tabs.includes(key))goToSection(key,smooth)
+ else goToSection('home',smooth)
+}
+function aboutHTML(){
+ return `<div class="hero aboutIntro"><div><h1>About Me</h1>
 <p>I’m competitive enough to try just about any sport and decent enough at most of them to keep coming back. Golf and baseball are the exceptions. Whatever my hips are supposed to do during a swing, they’re keeping it a secret.</p>
 <p>I watched a lot of Vsauce as a kid. I could spend hours going down rabbit holes about space, especially cosmology. That explains the satellites. As for why I picked electrical engineering? Mechanical engineering confused me too much.</p>
 <p>I think people do their best work when they feel comfortable asking questions.</p>
-<p>My dream is to travel the world for engineering. I want to land somewhere new because there’s something to build and a team to build it with. Becoming a mysterious millionaire is also on the list.</p></div>`+'<button class="aboutPhoto" data-photo="28" aria-label="Enlarge portrait"><img src="28.jpg" alt="Ezekiel De Guzman in front of the NASA flag"></button>'+'</div>'
- }else if(key==='beyond'){
- main.innerHTML=beyondPage()
- }else if(index>=0){
- main.innerHTML=story(index)
- }else{
- if(key==='contact')main.innerHTML='<div class="lead contactView"><div class="copy"><div class="micro city">Honolulu, Hawaiʻi</div><h1>Get in <span>Touch.</span></h1>'+socials(true)+'</div></div>'
- else if(key==='work'||key==='experience')workPage(main,key)
- else home(main)
- }
- document.title=(main.querySelector('h1').innerText.replace(/\n/g,' '))+' — Portfolio'
- main.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:340,easing:'ease-out'})
- main.focus({preventScroll:true});window.scrollTo(0,0)
+<p>My dream is to travel the world for engineering. I want to land somewhere new because there’s something to build and a team to build it with. Becoming a mysterious millionaire is also on the list.</p></div>`+'<button class="aboutPhoto" data-photo="28" aria-label="Enlarge portrait"><img loading="lazy" decoding="async" src="28.jpg" alt="Ezekiel De Guzman in front of the NASA flag"></button>'+'</div>'
 }
-
-
-
+function renderAll(){
+ const main=document.querySelector('main')
+ main.innerHTML=
+  '<div class="pageSection" id="home">'+homeHTML()+'</div>'+
+  '<div class="pageSection" id="work">'+workHTML()+'</div>'+
+  '<div class="pageSection" id="experience">'+experienceHTML()+'</div>'+
+  '<div class="pageSection" id="beyond">'+beyondPage()+'</div>'+
+  '<div class="pageSection" id="about">'+aboutHTML()+'</div>'+
+  '<div class="pageSection" id="contact"><div class="lead contactView"><div class="copy"><div class="micro city">Honolulu, Hawaiʻi</div><h1>Get in <span>Touch.</span></h1>'+socials(true)+'</div></div></div>'
+}
+function setupScrollspy(){
+ const sections=tabs.map(tab=>document.getElementById(tab)).filter(Boolean)
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id)
+  },{rootMargin:'-38% 0px -55% 0px',threshold:0})
+  sections.forEach(section=>observer.observe(section))
+ }
+ let ticking=false
+ window.addEventListener('scroll',()=>{
+  if(ticking)return
+  ticking=true
+  requestAnimationFrame(()=>{
+   ticking=false
+   const nearBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4
+   if(nearBottom)setActive('contact')
+   else if(!('IntersectionObserver' in window)){
+    const current=[...sections].reverse().find(section=>section.getBoundingClientRect().top<=window.innerHeight*.45)
+    if(current)setActive(current.id)
+   }
+  })
+ },{passive:true})
+}
+function init(){
+ renderAll()
+ setupScrollspy()
+ visitedTabs.forEach(tab=>markSeen(tab))
+ if(location.hash)handleHash(false)
+ else setActive('home')
+}
 const skills=['Photovoltaics / KiCad','Project Management / Integration','Rover Avionics','KiCad / PSpice','Ground Systems / Tracking','Spacecraft Power Planning','HVDC / Energy Storage','Python / React']
 function tile(i){
  const p=projects[i],c=cases[p[0]],pic=c[11]
- const visual=pic?'<div class="cover"><img src="'+photoFile(pic[0])+'" alt="'+pic[1]+'"></div>':frame('Project Photo',i+1)
- return '<a class="tile" href="#'+p[0]+'">'+visual+'<div><small>'+p[1]+'</small><h3>'+p[3]+'</h3><p>'+skills[i]+'</p>'+badge(c[0])+'</div></a>'
+ const visual=pic?'<div class="cover"><img loading="lazy" decoding="async" src="'+photoFile(pic[0])+'" alt="'+pic[1]+'"></div>':frame('Project Photo',i+1)
+ return '<a class="tile" data-project="'+p[0]+'" aria-expanded="false" aria-controls="projectPanel" href="#'+p[0]+'">'+visual+'<div><small>'+p[1]+'</small><h3>'+p[3]+'</h3><p>'+skills[i]+'</p>'+badge(c[0])+'</div></a>'
 }
-function home(main){
- main.innerHTML=`<div class="lead"><div class="copy"><div class="micro city">Honolulu, Hawaiʻi</div>
+function homeHTML(){
+ return `<div class="lead"><div class="copy"><div class="micro city">Honolulu, Hawaiʻi</div>
  <h1>Ezekiel <span>De Guzman.</span></h1>
  <div class="education"><span>Electrical / Aerospace</span><span>UH M&#257;noa &middot; Fall &rsquo;28</span></div>
  <div class="choices"><a href="#work">Work ↗</a><a href="#experience">Experience ↗</a><a href="#beyond">Beyond ↗</a><a href="#contact">Contact ↗</a></div>${socials(false)}</div>${chipArt()}</div>`
 }
-function workPage(main,key){
- if(key==='experience'){
- main.innerHTML=`<div class="workTop"><h1>Experience</h1></div><section id="timeline"><div class="timeline">${career()}</div></section>`
- return
- }
- main.innerHTML=`<div class="workTop"><h1>Selected Work</h1><small>${order.length} Projects</small></div><section id="projects"><div id="gallery"><div class="featured">${order.slice(0,3).map(tile).join("")}</div><h3 class="more">More Projects</h3><div class="grid">${order.slice(3).map(tile).join("")}</div></div></section>`
+function workHTML(){
+ return `<div class="workTop"><h1>Selected Work</h1><small>${order.length} Projects</small></div><section id="projects"><div id="gallery"><div class="featured">${order.slice(0,3).map(tile).join("")}</div><h3 class="more">More Projects</h3><div class="grid">${order.slice(3).map(tile).join("")}</div></div></section>`
 }
-window.addEventListener('hashchange',route)
-route()
+function experienceHTML(){
+ return `<div class="workTop"><h1>Experience</h1></div><section id="timeline"><div class="timeline">${career()}</div></section>`
+}
+window.addEventListener('hashchange',()=>handleHash(true))
+init()
 document.addEventListener('click',event=>{
+ const closeButton=event.target.closest('[data-close-project-button]')
+ if(closeButton){
+  const was=closeProject()
+  history.pushState(null,'','#work')
+  const tile=was&&document.querySelector('.tile[data-project="'+was+'"]')
+  if(tile)scrollToElement(tile,true)
+  return
+ }
  const link=event.target.closest('a[href^="#"]')
  if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return
- event.preventDefault()
- if(location.hash!==link.hash)location.hash=link.hash
+ const raw=link.hash.slice(1).toLowerCase(),key=projectAliases[raw]||raw
+ if(projects.some(p=>p[0]===key)){
+  event.preventDefault()
+  if(link.classList.contains('tile')&&openProject===key){
+   closeProject()
+   history.pushState(null,'','#work')
+   return
+  }
+  history.pushState(null,'','#'+key)
+  expandProject(key,{smooth:true})
+  return
+ }
+ if(tabs.includes(key)){
+  event.preventDefault()
+  if(link.hasAttribute('data-close-project'))closeProject()
+  history.pushState(null,'','#'+key)
+  goToSection(key,true)
+ }
 },true)
 function socials(full){
  return `<div class="socials"><a href="https://www.linkedin.com/in/ezekiel-de-guzman-b333ba385/" target="_blank" rel="noopener noreferrer"><strong>in</strong> LinkedIn ↗</a><button type="button" data-copy aria-label="Copy Email address"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M3 14H2V2H14V3"/></svg><span aria-live="polite">${full?'dgezekiel19@gmail.com':'Copy Email'}</span></button></div>`
@@ -153,7 +258,7 @@ function career(){
  ['Jun – Aug 2026','Software Engineer Intern','NASA Ames Research Center','nasa.png','I built a processor selection module for the Small Spacecraft Systems Virtual Institute using Python and React. It evaluates more than 200 processors against mission requirements.','ostem'],
  ['Sep 2025 – Jun 2026','NASA RASC-AL Researcher','Team RoSE','rose.png','I proposed storage and distribution concepts, created most of the system diagrams and contributed to the technical paper for our proposal, one of 14 national finalists.','rascal']
  ]
- return roles.map(([date,title,org,logo,body,id])=>`<article class="roleRow"><div class="roleHead"><small>${date}</small><img src="${logo}" alt=""><div><h3>${title}</h3><p>${org}</p></div><a href="#${id}" aria-label="View project for ${title} at ${org}">Project &#8599;</a></div><div class="roleInfo"><p>${body}</p></div></article>`).join("")
+ return roles.map(([date,title,org,logo,body,id])=>`<article class="roleRow"><div class="roleHead"><small>${date}</small><img loading="lazy" decoding="async" src="${logo}" alt=""><div><h3>${title}</h3><p>${org}</p></div><a href="#${id}" aria-label="View project for ${title} at ${org}">Project &#8599;</a></div><div class="roleInfo"><p>${body}</p></div></article>`).join("")
 }
 function drawCircuits(){
  const w=window.innerWidth,h=window.innerHeight

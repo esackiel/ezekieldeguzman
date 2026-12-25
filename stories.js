@@ -120,7 +120,7 @@ function hardware(){
 function photoFile(id){return typeof id==='number'?id+'.jpg':id}
 function picture(pic){
  if(!pic)return ''
- return `<figure class="evidence"><button aria-label="Enlarge photo" data-photo="${pic[0]}"><img src="${photoFile(pic[0])}" alt="${pic[1]}"><span>⤢</span></button><figcaption>${pic[1]}</figcaption></figure>`
+ return `<figure class="evidence"><button aria-label="Enlarge photo" data-photo="${pic[0]}"><img loading="lazy" decoding="async" src="${photoFile(pic[0])}" alt="${pic[1]}"><span>⤢</span></button><figcaption>${pic[1]}</figcaption></figure>`
 }
 function technicalTable(id){
  const rows=dataTables[id]
@@ -130,15 +130,15 @@ function technicalTable(id){
 function story(i){
  const [id,org,,title]=projects[i],next=projects[order[(order.indexOf(i)+1)%order.length]]
  const [status,intro,facts,tools,situation,task,first,a,second,b,result,cover,extra,third]=cases[id]
- return `<article class="page study"><a href="#work" class="micro">← Work</a><div class="eyebrow micro">P·0${order.indexOf(i)+1} &nbsp; / &nbsp; ${org}</div>
- <h1>${title}</h1><p class="deck">${intro}</p>
+ return `<article class="page study"><button type="button" class="closeProject" data-close-project-button aria-label="Close ${title} details">×</button><a href="#work" data-close-project class="micro">← Work</a><div class="eyebrow micro">P·0${order.indexOf(i)+1} &nbsp; / &nbsp; ${org}</div>
+ <h2 class="studyTitle">${title}</h2><p class="deck">${intro}</p>
  <div class="overview"><div><h2>At a Glance</h2><ul>${facts.map(f=>'<li>'+f+'</li>').join('')}</ul></div>
  <div><div class="statusLine"><small>Status</small> ${badge(status)}</div><small>Tools &amp; Skills</small><div class="stack">${tools.split('|').map(s=>'<span>'+s+'</span>').join('')}</div></div></div>
  ${projectReport(id)}${id==="pcb"?"":picture(cover)}
  <div class="narrative"><h2>The Problem</h2><p>${situation}</p><h3>My Objective</h3><p>${task}</p>
  <h2>Approach</h2><h3>${first}</h3><p>${a}</p>${id==="solar"?engineeringModel():technicalTable(id)}${id==="pcb"?boardGallery():""}${id==="ground"?hardware():""}<h3>${second}</h3><p>${b}</p>${id==="solar"?technicalTable(id)+flightPanels():""}${third?'<div class="photoPair">'+picture(extra)+picture(third)+'</div>':picture(extra)}
  <h2>${status==="Finished"?"Results":"Progress and Next Steps"}</h2><p>${result}</p>${id==="avionics"?'<a href="#pcb">View converter design &#8594;</a>':""}</div>
- <div class="endlinks"><a href="#work">← All Projects</a><a href="#${next[0]}">Next · ${next[3]} →</a></div></article>`
+ <div class="endlinks"><a href="#work" data-close-project>← All Projects</a><a href="#${next[0]}">Next · ${next[3]} →</a></div></article>`
 }
 document.addEventListener('click',e=>{
  const trigger=e.target.closest('[data-photo]')
@@ -158,7 +158,7 @@ function boardGallery(){
  const tiles=views.map(([key,label])=>{
  const file='board-'+v+'-'+key+'.webp'
  const caption=v+' V '+label
- return '<figure class="evidence"><button data-photo="'+file+'" aria-label="Enlarge '+caption+'"><img src="'+file+'" alt="'+caption+'"><span>↗</span></button><figcaption>'+caption+' <a href="'+file+'" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>'
+ return '<figure class="evidence"><button data-photo="'+file+'" aria-label="Enlarge '+caption+'"><img loading="lazy" decoding="async" src="'+file+'" alt="'+caption+'"><span>↗</span></button><figcaption>'+caption+' <a href="'+file+'" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>'
  }).join('')
  return '<section class="boards"><h3>'+v+' V Converter</h3><div>'+tiles+'</div>'+(v===5?picture(['startup-5v.webp','5 V startup simulation in PSpice. The output rises to 5 V with a simulated load of about 10 A.']):'')+'</section>'
  }).join('')
@@ -168,7 +168,7 @@ function flightPanels(){
  const views=[['z-front','Z Face · Front','Four solar cell footprints on the front of the Z-face PCB'],['z-back','Z Face · Back','Diode footprints and the MPPT connector on the back of the Z-face PCB'],['y-front','Y Face · Front','Five solar cell footprints on the front of the Y-face PCB']]
  return '<section class="boards flightPanels"><h3>Flight Model PCB Renders</h3><div>'+views.map(([key,title,alt])=>{
  const file='fm-'+key+'.webp'
- return '<figure class="evidence"><button data-photo="'+file+'" aria-label="Enlarge '+title+'"><img src="'+file+'" alt="'+alt+'"><span>↗</span></button><figcaption>'+title+' <a href="'+file+'" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>'
+ return '<figure class="evidence"><button data-photo="'+file+'" aria-label="Enlarge '+title+'"><img loading="lazy" decoding="async" src="'+file+'" alt="'+alt+'"><span>↗</span></button><figcaption>'+title+' <a href="'+file+'" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>'
  }).join('')+'</div></section>'
 }
 
