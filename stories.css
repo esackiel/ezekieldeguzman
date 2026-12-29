@@ -97,3 +97,11 @@
 #pastime section{display:grid;place-items:center}
 #pastime img,#pastime video{width:100%;height:70dvh;object-fit:contain}
 #pastime .court{width:min(100%,64dvh);aspect-ratio:709/770;background:url(life-25.webp) center 49.3%/100% auto no-repeat}
+.study .engineering{margin:34px 0;padding:22px clamp(14px,3vw,28px);background:#13152a;border:1px solid #343958;border-radius:15px;overflow-wrap:anywhere}
+.study .engineering small,.study .engineering a{color:#b1baff}
+.study .engineering h3{margin:10px 0 14px}
+.study .engineering p{font-size:1rem;line-height:1.65;margin:14px 0}
+.study .mathRows{border-left:2px solid #929aff;background:#0b0d1c;padding:6px 15px;margin:20px 0;color:#eff1ff;font: .94rem/1.55 Consolas,monospace}
+.study .mathRows div{padding:8px 0}
+.study .mathRows div+div{border-top:1px solid #292e48}
+.study .engineering a{text-decoration:underline;text-underline-offset:4px}

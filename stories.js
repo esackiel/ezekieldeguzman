@@ -8,7 +8,7 @@ solar:["In Progress",
 "Designing the Panels and Screening Cells",
 "I laid out the cell footprints, interconnects and bypass protection in KiCad. I measured open-circuit voltage and short-circuit current, then used luminescence images to look for inactive areas that terminal measurements could miss. I wrote procedures for cell screening, board checks and partial-shading tests.",
 "Finding Two Causes of Lost Power",
-"I tested two four-cell panels individually under a high-intensity lamp. Before shading any cells, I saw about half the expected power on one panel and a quarter on the other. I shaded one cell at a time, checked polarity and probed each bypass path.</p><p>The diodes worked after I removed them. New diodes showed the same shorts on the boards. At D4 and D6 on both panels, negative copper pads touched the positive backs of the cells. On the second panel, solder had also flowed from a negative tab under the cell at D5.",
+"I tested two four-cell panels individually under a high-intensity lamp. With no cells shaded, the panels produced 4.820 V and 2.696 V against expected values of 9.453 V and 8.790 V. These were open-circuit readings. Measuring maximum power requires a load sweep. I shaded one cell at a time, checked polarity and probed each bypass path.</p><p>The diodes worked after I removed them. New diodes showed the same shorts on the boards. At D4 and D6 on both panels, negative copper pads touched the positive backs of the cells. On the second panel, solder had also flowed from a negative tab under the cell at D5.",
 "I moved the negative pads and added clearance for actual cell dimensions and solder spread. DC load testing is underway. I’m varying the load to locate peak power and still need to verify the revised layout on hardware.",
 [1,"Individual solar cells in protective trays at HSFL."],
 [2,"The lamp and multimeters used to characterize solar cells at the lab bench."]],
@@ -39,14 +39,14 @@ avionics:["Active",
 [18,"The University Rover Challenge team at a Team RoSE general meeting."]],
 pcb:["In Progress",
 "I adapted Texas Instruments reference designs for two rover power boards. I designed the PCB layouts and modified the connectors and enable controls to fit our electrical system.",
-["14.8 V nominal · 4S8P battery","5 V buck converter · 20 A target","12 V buck-boost converter · 30 A target"],
+["14.8 V nominal battery","5 V buck | 12-36 V design input","12 V buck-boost | 12-27 V design input"],
 "KiCad|PSpice for TI|Power Budgeting|DC-DC Conversion|PCB Layout|Component Selection",
 "The rover’s battery voltage changes with charge and motor demand. Before selecting converters, I needed to know how much current each regulated supply would have to deliver.",
 "I needed two designs that covered the pack’s operating range, fit the available space and could accommodate changes to the rover.",
 "From Device List to Board Layout",
-"I asked every subsystem for its powered devices, sorted them by voltage and summed the current on each rail. I selected TI’s PMP31052 and PMP30600-TH reference designs for their electrical range and ease of modification. I adapted the layouts in KiCad, checking connector placement, board size and component availability.",
+"I collected voltage and current requirements from each subsystem, grouped devices by rail and summed their current demands. Board area and component availability shaped the layout. The input ranges below are design targets pending hardware testing.",
 "Simulation and Bench Testing",
-"I simulated startup on the 5 V board in PSpice, tracking input, output and switch-node voltages alongside inductor and load current. On the bench, I plan to check how the 12 V board regulates as the battery voltage drops under load.",
+"I simulated startup on the 5 V board in PSpice, tracking input, output and switch-node voltages alongside inductor and load current. The simulation reaches about 10 A of load current, below the 20 A design target. I plan to start with a current-limited supply, verify enable behavior, sweep input voltage and step the load while measuring regulation, ripple and thermal rise.",
 "Both layouts are complete. Purchasing is awaiting funding. Current and power figures are design targets pending fabrication and bench testing.",
 ["board-5-front.webp","Front render of the Team RoSE 5 V buck converter PCB."]],
 ground:["In Progress",
@@ -63,7 +63,7 @@ ground:["In Progress",
 ["dish.svg","Directional dish and feed for satellite reception."]],
 cubesat:["In Progress",
 "I’m leading early power planning for a student CubeSat concept that explores autonomous orbital debris avoidance.",
-["Low Earth orbit","Candidate form factor · 6U","Concept phase · power requirements still open"],
+["Low Earth orbit","3U to 12U under consideration","Concept phase | power requirements still open"],
 "Spacecraft Avionics|Electrical Power Systems|Mission Planning|Power Budgeting",
 "An autonomous spacecraft needs power to sense its surroundings, process observations and respond. The duration and overlap of those activities will determine how much energy it needs in orbit.",
 "My responsibility is to define how the spacecraft will generate, store and distribute power once the team settles on the mission profile.",
@@ -90,10 +90,10 @@ ostem:["Finished",
 "During a ten-week NASA Ames internship, I built the command and data handling (C&DH) processor selector for the Small Spacecraft Systems Virtual Institute’s Auto Design web application.",
 ["200+ processor candidates","Mission-specific filtering and power comparison","Integrated into the main application"],
 "Python|JavaScript|React|SQL|JSON|Full-Stack Development|Spacecraft Avionics|Trade Studies",
-"The application had no C&DH selection module. A processor with low power draw could still fall short of a payload’s data rate or the radiation requirements for its orbit.",
+"The application had no C&DH selection module. A low-power processor could still exceed the available board space or fall short of the orbit-specific radiation requirement.",
 "I was responsible for building the module from scratch, from the processor data and selection logic to the controls a spacecraft designer would use.",
 "Filtering by Mission Requirements",
-"I built the Python selection logic to compare processor candidates against payload data rate, orbit-related radiation requirements and board constraints. I compared power consumption among viable candidates and added a way to evaluate a custom board.",
+"I translated component tables into a catalog of processor candidates. I built the filtering rules and a custom board option so users could evaluate hardware outside the catalog.",
 "Integrating the Web Application",
 "I connected the selection logic to the React interface so users could change mission inputs and compare the resulting choices. I checked recommendations against the catalog, worked with the team on integration and contributed to propulsion component selection.",
 "The team integrated my module into the main application. I presented the workflow to NASA engineers and documented the work in a technical report.",
@@ -103,11 +103,11 @@ ostem:["Finished",
 }
 const order=[0,1,7,2,3,4,5,6]
 const dataTables={
-pcb:[['Board','Target Current','Target Power'],['12 V','30 A','360 W'],['5 V','20 A','100 W']],
+pcb:[['Output','Input target','Load target'],['5 V','12-36 V','20 A / 100 W'],['12 V','12-27 V','30 A / 360 W']],
 rascal:[['Load','Proposed Supply'],['Habitat','120/240 V AC'],['Resource processing','480 V AC'],['Rover charging','48 V DC'],['Instruments','24 V DC']],
 cubesat:[['Design Question','Quantity','Calculation'],['Peak load','W','Sum of simultaneous loads'],['Energy per mode','Wh','Power × hours in mode'],['Orbit energy','Wh','Sum across all modes']],
-solar:[['Engineering Model','Unshaded Power vs. Expected','Shorted Paths'],['Panel 1','About 50%','D4, D6'],['Panel 2','About 25%','D4, D5, D6']],
-ostem:[['Selection Stage','Question'],['Compatibility','Are the required interfaces present?'],['Capability','Can the processor handle the payload?'],['Power','Which viable candidate uses the least power?']]
+solar:[['Panel','Voltage deficit','Shorted paths'],['EM 1','49.0%','D4, D6'],['EM 2','69.3%','D4, D5, D6']],
+ostem:[['Selection Stage','Question'],['Compatibility','Does the board fit?'],['Capability','Does it meet the radiation threshold?'],['Power','Which viable candidate uses the least power?']]
 }
 function badge(status){return '<span class="badge" data-state="'+status+'">'+status+'</span>'}
 function hardware(){
@@ -136,7 +136,7 @@ function story(i){
  <div><div class="statusLine"><small>Status</small> ${badge(status)}</div><small>Tools &amp; Skills</small><div class="stack">${tools.split('|').map(s=>'<span>'+s+'</span>').join('')}</div></div></div>
  ${projectReport(id)}${id==="pcb"?"":picture(cover)}
  <div class="narrative"><h2>The Problem</h2><p>${situation}</p><h3>My Objective</h3><p>${task}</p>
- <h2>Approach</h2><h3>${first}</h3><p>${a}</p>${id==="solar"?engineeringModel():technicalTable(id)}${id==="pcb"?boardGallery():""}${id==="ground"?hardware():""}<h3>${second}</h3><p>${b}</p>${id==="solar"?technicalTable(id)+flightPanels():""}${third?'<div class="photoPair">'+picture(extra)+picture(third)+'</div>':picture(extra)}
+ <h2>Approach</h2><h3>${first}</h3><p>${a}</p>${id==="solar"?engineeringModel():technicalTable(id)}${engineeringAnalysis(id)}${id==="pcb"?boardGallery():""}${id==="ground"?hardware():""}<h3>${second}</h3><p>${b}</p>${id==="solar"?technicalTable(id)+flightPanels():""}${third?'<div class="photoPair">'+picture(extra)+picture(third)+'</div>':picture(extra)}
  <h2>${status==="Finished"?"Results":"Progress and Next Steps"}</h2><p>${result}</p>${id==="avionics"?'<a href="#pcb">View converter design &#8594;</a>':""}</div>
  <div class="endlinks"><a href="#work" data-close-project>← All Projects</a><a href="#${next[0]}">Next · ${next[3]} →</a></div></article>`
 }
@@ -187,4 +187,47 @@ function projectReport(id){
  if(id==='rascal')return '<a class="reportLink" target="_blank" rel="noopener" href="PETAL-Technical-Paper.pdf">Read the PETAL Technical Paper (PDF) &#8599;</a>'
  if(id==='ostem')return '<a class="reportLink" download href="NASA-S3VI-Report.docx">Download My NASA Ames Final Report (DOCX) &#8595;</a>'
  return ''
+}
+const calculations={
+solar:['String voltage and power','Datasheet estimate · AM0 at 28 °C',
+'The 26.62 cm² Spectrolab XTJ cells fit four across each Z panel and five across each Y panel. Series connections add voltage while the weakest cell can limit string current. I ranked more than 200 screened cells by current to select closely matched strings.',
+['Iₘₚ = 17.02 mA/cm² × 26.62 cm² = 453 mA','Z · 4S1P → 4 × 2.348 V × 0.45307 A ≈ 4.26 W','Y · 5S1P → 5 × 2.348 V × 0.45307 A ≈ 5.32 W'],
+'The five-cell open-circuit voltage is 5 × 2.633 V = 13.17 V. At 15 °C, the −5.8 mV/°C per-cell coefficient raises that estimate to 13.54 V. That leaves 1.46 V below the 15 V MPPT rating at this temperature. The full cold-case check still needs the flight temperature range and EPS absolute input limit.',
+'On the two-layer boards I used 0.3 mm traces, revised pad clearances and removed unnecessary diodes and connectors to fit the structure. I selected the 1N5819UR-1 bypass diode with forward drop, temperature range and spacecraft material requirements in mind.'],
+management:['Scheduling integration around delivery dates','Planning example · rover hardware',
+'The PDR identified motor delivery and the rover communications link as schedule dependencies. I track the owner, interface requirements and due date for each handoff. For the mobility team, getting motors in time means leaving room to install them and test the assembled drive.',
+['Latest arrival = integration date − installation time − test time','Example · 14 days available − 5 days installation − 6 days testing = 3 days of slack'],
+'In this example a four-day shipping delay pushes readiness back one day. That is when I’d bring mobility and avionics together to identify work they can test independently, such as connector fit and harness continuity.'],
+avionics:['Current on the shared copper bus','Preliminary load scenarios · 14.8 V nominal',
+'The 4S8P pack feeds the motors and electronics through a common copper bus. For each mode I count active loads, including any joint holding a payload during travel. I use motor-controller supply current at the battery and account for conversion losses on regulated rails.',
+['Pack capacity = 8 × 4.5 Ah = 36 Ah','Nominal energy = 14.8 V × 36 Ah = 532.8 Wh','1,500 W scenario ÷ 14.8 V ≈ 101 A','2,500 W scenario ÷ 14.8 V ≈ 169 A'],
+'At a fixed 2,500 W, a drop to 13 V raises the estimate to 192 A. At 169 A, every milliohm in the supply path costs about 0.17 V. These estimates show why I want to log battery voltage and bus current together during acceleration, arm motion and loaded driving.',
+'I size wire by current, run length and allowable voltage drop. Inline fuses protect the compute branches. Final current limits depend on measured simultaneous loads.'],
+pcb:['Sizing both converter rails','Design targets · 13–17 V rover battery',
+'I used the LM25119 and LM5176-Q1 datasheet reference circuits as starting points and laid out both boards in KiCad. I retained the reference switching and filter values, added enable control and adapted the connectors to the rover.',
+['5 V buck · 5 V × 20 A = 100 W','12 V buck-boost · 12 V × 30 A = 360 W','Both rails at target · 460 W ÷ (14.8 V × 0.90) ≈ 34.5 A'],
+'The 90% efficiency is an assumption for estimating battery demand. At that efficiency the two boards together would dissipate about 51 W at full output. I plan to measure input and output power and check the MOSFETs and inductors for hot spots.',
+'For the 5 V buck, ideal duty cycle falls from 38.5% at 13 V to 29.4% at 17 V. With fixed inductance L and switching frequency f, per-phase ripple follows ΔI ≈ (Vᵢₙ − 5 V) × D / (L × f). The high end of the input range gives the larger ripple in continuous conduction.',
+'I used wide copper pours and via arrays for high-current paths. I kept input bypass capacitors close to the switches, shortened gate paths and routed feedback away from switching nodes to reduce noise coupling.'],
+ground:['What the dish adds to the link','Illustrative downlink · 1.69 GHz',
+'The proposed 70 cm Discovery Dish uses an L-band feed. The Yaesu G-5500 provides 450° of azimuth travel and 180° of elevation travel. Pointing matters because the dish concentrates its gain in a narrow direction.',
+['Wavelength = c / f ≈ 0.177 m','Free-space loss = 20 log₁₀(4πR / λ)','500 km slant range → 151.0 dB','1,000 km slant range → 157.0 dB'],
+'Doubling the range costs about 6 dB, leaving a quarter of the received power with everything else fixed. The quoted dish gain is 17.7 dBi. A complete link budget still needs transmitter power, polarization, pointing losses and receiver noise.'],
+cubesat:['Energy through eclipse','Illustrative sizing case · mission orbit undecided',
+'The proposal combines ground tracking with onboard observations. I’m separating routine processing from the extra power needed during a close approach. The example below assumes a 90-minute orbit, 35 minutes in eclipse and one five-minute processing burst in eclipse.',
+['Baseline · 10 W × 1.5 h = 15 Wh per orbit','Extra processing · 6 W × 5/60 h = 0.50 Wh','Eclipse load · 10 W × 35/60 h + 0.50 Wh = 6.33 Wh','Battery · 6.33 Wh ÷ (0.30 × 0.90) ≈ 23.5 Wh'],
+'This assumes 30% allowable depth of discharge and 90% discharge efficiency. With 55 minutes of sunlight and an assumed 80% overall delivery efficiency, replenishing 15.5 Wh requires about 21.1 W of average array output in sunlight before design margin. The actual payload, orbit and pointing profile will set the flight values.'],
+rascal:['Why transmit at 10 kV?','Concept study · equal delivered power and cable resistance',
+'Our eight proposed 15 kW modules provide 120 kW gross. I compared the transmission backbone with the hub’s 3 kV distribution voltage using the same idealized power level over the roughly 10 km route.',
+['10 kV · 120,000 W ÷ 10,000 V = 12 A','3 kV · 120,000 W ÷ 3,000 V = 40 A','Cable loss ratio = (12 A / 40 A)² = 0.09'],
+'For the same conductor resistance, the 10 kV case cuts resistive loss by 91%. That comparison isolates the cable. Verifying the proposal’s transmission efficiency target of over 90% would also require the actual loop resistance and conversion losses.'],
+ostem:['Screening a processor before comparing power','Illustrative inputs · simplified selection logic',
+'I implemented eligibility checks in Python so a low-power board could only enter the comparison after passing processor class, radiation and dimensional constraints. The React interface also accepts a custom board.',
+['Example dose requirement · 8 krad × 1.5 margin = 12 krad','Board A · 2 W, 10 krad → below threshold','Board B · 3 W, 15 krad → eligible if it fits','Board C · 4 W, 20 krad → eligible if it fits'],
+'If B and C both fit and match the selected class, B uses 1 W less. Over 24 hours of continuous operation that saves 24 Wh. These example boards demonstrate the decision process. Direct throughput and interface checks were proposed as future extensions.']
+}
+function engineeringAnalysis(id){
+ const [title,label,lead,lines,...notes]=calculations[id]
+ const sources={solar:'<a href="https://www.spectrolab.com/DataSheets/cells/PV%20XTJ%20Cell%205-20-10.pdf">Spectrolab XTJ datasheet ↗</a>',pcb:'<a href="https://www.ti.com/lit/ds/symlink/lm25119.pdf">LM25119 ↗</a> · <a href="https://www.ti.com/lit/ds/symlink/lm5176-q1.pdf">LM5176-Q1 ↗</a>'}
+ return '<section class="engineering"><small>'+label+'</small><h3>'+title+'</h3><p>'+lead+'</p><div class="mathRows">'+lines.map(line=>'<div>'+line+'</div>').join('')+'</div>'+notes.map(n=>'<p>'+n+'</p>').join('')+(sources[id]||'')+'</section>'
 }
