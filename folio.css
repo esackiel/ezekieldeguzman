@@ -1,15 +1,15 @@
 *{box-sizing:border-box}
-:root{--paper:#faf9f5;--ink:#171a1b;--blue:#193fc6;--rule:#c7c8c1;--quiet:#565955;--serif:Georgia,'Times New Roman',serif;--top:84px}
+:root{--paper:#faf9f5;--ink:#171a1b;--blue:#193fc6;--rule:#c7c8c1;--quiet:#565955;--serif:Georgia,'Times New Roman',serif;--top:72px}
 body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 Arial,Helvetica,sans-serif}
 figure,h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}button,a{color:inherit;font:inherit;cursor:pointer}button{padding:0;background:none;border:0}a{text-decoration:none}a:hover,button:hover,nav .active{color:var(--blue)}a:focus-visible,button:focus-visible{outline:3px solid #ed713e;outline-offset:3px}
 .wrap{width:min(90%,1370px);margin:auto}
 header{position:sticky;top:0;background:var(--paper);z-index:9}
 header .flex,nav,.socials,.arrows,.workTop,#beyond .page,.endlinks,#pastime>div{display:flex;align-items:center;justify-content:space-between}
-header .flex{height:var(--top);border-bottom:1px solid var(--ink);gap:5%}
+header .flex{height:var(--top);border-bottom:1px solid var(--ink);justify-content:center}
 
 nav{font-size:16px;gap:clamp(15px,2.4vw,44px)}
 nav a{padding:8px 0}nav .active{text-decoration:underline;text-underline-offset:6px}
-.flight{flex:1;max-width:300px;margin-right:auto}.track{height:1px;background:var(--rule);position:relative}.trail{background:var(--blue);height:100%}.nodes{display:flex;justify-content:space-between;position:absolute;inset:0;align-items:center}.nodes i{width:5px;height:5px;border-radius:100%;background:#aaa}.nodes .lit{background:var(--blue)}.ship svg{overflow:visible;filter:drop-shadow(0 1px 1px #23357355)}
+
 .pageSection,.tile,.projectPanel{scroll-margin-top:var(--top)}
 .intro{display:grid;grid-template-columns:55% 37%;justify-content:space-between;align-items:center;padding:clamp(46px,5.8vw,92px) 0}
 .identity h1{font-size:min(8.55vw,130px);line-height:.96;font-weight:600;letter-spacing:-.046em;margin-left:-.05em}
@@ -56,10 +56,10 @@ dialog button{min-width:44px;font-size:26px;color:white}dialog button:hover{colo
 :is(#photoView,#pastime) :is(img,video){width:100%;height:70dvh;object-fit:contain}
 #pastime .court{width:min(100%,64dvh);aspect-ratio:709/770;background:url(life-25.webp) center 49.3%/100% auto no-repeat}
 @media(max-width:960px){
-.roleHead{grid-template-columns:1fr}.roleHead a{grid-column:1}.roleRow{grid-template-columns:41% 56%}.pastimes article{flex-basis:38%}.flight{max-width:160px}.tile{grid-template-columns:19% 1fr 28px}.projectState{display:none}
+.roleHead{grid-template-columns:1fr}.roleHead a{grid-column:1}.roleRow{grid-template-columns:41% 56%}.pastimes article{flex-basis:38%}.tile{grid-template-columns:19% 1fr 28px}.projectState{display:none}
 }
 @media(max-width:760px){
-:root{--top:98px}header .flex{display:grid;grid-template-columns:1fr;gap:0;padding-top:6px}.flight{max-width:none;width:100%;padding:0 22px 0 40px;display:grid;align-items:center;height:44px}nav{grid-column:1/-1;font-size:clamp(12px,3.45vw,16px);gap:0}
+:root{--top:56px}header .flex{display:grid;grid-template-columns:1fr;gap:0;padding-top:0}nav{grid-column:1/-1;font-size:clamp(12px,3.45vw,16px);gap:0}
 .intro,.aboutIntro{display:block}.intro{padding:38px 0 28px}.identity h1{font-size:15vw}.identity p{font-size:7.5vw;margin:16px 0}.socials{margin:19px 0 28px}
 .workTop,#beyond .page,#about,footer{padding-top:24px}.workTop,#beyond .page{padding-bottom:22px}.tile,.tile:first-child{grid-template-columns:23% 1fr 19px;gap:4%;padding:16px 0}.tile .cover img,.tile:first-child img{aspect-ratio:1}.tile h3,.tile:first-child h3{font-size:clamp(18px,4.8vw,24px);margin-top:3px;line-height:1.12}.projectName small{font-size:13px}.openSign:after{font-size:25px}.pastimes article{flex-basis:72%}.aboutPhoto{margin-top:28px;max-width:420px}
 .roleRow,.overview{display:block}.roleInfo{margin-top:16px}.roleHead h3{font-size:22px}.roleHead p{font-size:16px}.overview ul{margin-bottom:18px}.study{margin-inline:-5.55%;padding:18px 5% 48px}.study table,.mathRows{font-size:14px}.studyTitle{max-width:100%;font-size:34px}.study h2{clear:both}.narrative p{font-size:17px}.boards>div,.photoPair,.hardware,.emGallery>div{grid-template-columns:1fr}.study{overflow-wrap:anywhere}.endlinks a:last-child{text-align:right}
@@ -101,7 +101,7 @@ dialog button{min-width:44px;font-size:26px;color:white}dialog button:hover{colo
 .pastimes [data-pastime="6"] img{object-position:50% 94%}
 .pastimes [data-pastime="8"] img{object-position:50% 21%}
 @media(max-width:760px){
- header .flight{padding-inline:24px}
+ 
  .now{margin:38px 0 18px;max-width:42ch}
  .now ul{margin-top:15px}.now li{margin-top:12px}
  .story{display:block;padding-top:26px}.story h2{margin-bottom:28px}

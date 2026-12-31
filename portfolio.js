@@ -49,25 +49,13 @@ const projects=[
  ]
 ]
 const sports=['Hiking','Volleyball','Badminton','Jiu-Jitsu','Judo','Wrestling','Weightlifting','Running','Rock Climbing']
-const visitedTabs=new Set()
 const tabs=['home','about','work','experience','beyond','contact']
-try{for(const t of JSON.parse(sessionStorage.getItem('portfolioTabsSix')||'[]'))if(tabs.includes(t))visitedTabs.add(t)}catch{}
 const projectAliases={power:'avionics',converter:'pcb',petal:'rascal',outside:'beyond'}
 const sectionTitles={home:'Ezekiel De Guzman. — Portfolio',work:'Selected Work — Portfolio',experience:'Experience — Portfolio',beyond:'Beyond Engineering — Portfolio',about:'About Me — Portfolio',contact:'Get in Touch. — Portfolio'}
 let activeTab='',openProject=null
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
-function markSeen(tab){
- if(!tabs.includes(tab))return
- visitedTabs.add(tab)
- try{sessionStorage.setItem('portfolioTabsSix',JSON.stringify([...visitedTabs]))}catch{}
- const meter=document.querySelector('.flight')
- meter.querySelectorAll('.nodes i').forEach((node,i)=>node.classList.toggle('lit',visitedTabs.has(tabs[i])))
- meter.title=visitedTabs.size===tabs.length?'All sections seen — click the rocket to deploy satellite':'Still to explore: '+tabs.filter(t=>!visitedTabs.has(t)).map(t=>t==='work'?'Projects':t[0].toUpperCase()+t.slice(1)).join(', ')
- if(visitedTabs.size===tabs.length&&typeof unlockDeploy==='function')unlockDeploy()
-}
 function setActive(tab){
  if(!tabs.includes(tab))return
- markSeen(tab)
  if(tab===activeTab)return
  activeTab=tab
  document.querySelectorAll('nav a').forEach(a=>{
@@ -76,7 +64,6 @@ function setActive(tab){
   if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')
  })
  document.title=sectionTitles[tab]
- advance(tabs.indexOf(tab)+1)
 }
 function scrollToElement(el,smooth=true){
  if(!el)return
@@ -187,7 +174,6 @@ function setupScrollspy(){
 function init(){
  renderAll()
  setupScrollspy()
- visitedTabs.forEach(tab=>markSeen(tab))
  if(location.hash)handleHash(false)
  else setActive('home')
 }
