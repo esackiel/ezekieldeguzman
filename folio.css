@@ -6,19 +6,19 @@ figure,h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}button,
 header{position:sticky;top:0;background:var(--paper);z-index:9}
 header .flex,nav,.socials,.arrows,.workTop,#beyond .page,.endlinks,#pastime>div{display:flex;align-items:center;justify-content:space-between}
 header .flex{height:var(--top);border-bottom:1px solid var(--ink);gap:5%}
-.mark{color:var(--blue);line-height:0}
+
 nav{font-size:16px;gap:clamp(15px,2.4vw,44px)}
 nav a{padding:8px 0}nav .active{text-decoration:underline;text-underline-offset:6px}
 .flight{flex:1;max-width:300px;margin-right:auto}.track{height:1px;background:var(--rule);position:relative}.trail{background:var(--blue);height:100%}.nodes{display:flex;justify-content:space-between;position:absolute;inset:0;align-items:center}.nodes i{width:5px;height:5px;border-radius:100%;background:#aaa}.nodes .lit{background:var(--blue)}.ship svg{overflow:visible;filter:drop-shadow(0 1px 1px #23357355)}
 .pageSection,.tile,.projectPanel{scroll-margin-top:var(--top)}
-.intro{display:grid;grid-template-columns:47% 50%;justify-content:space-between;align-items:center;padding:clamp(46px,5.8vw,92px) 0}
-.identity h1{font-size:min(7.65vw,116px);line-height:.96;font-weight:600;letter-spacing:-.046em;margin-left:-.05em}
+.intro{display:grid;grid-template-columns:55% 37%;justify-content:space-between;align-items:center;padding:clamp(46px,5.8vw,92px) 0}
+.identity h1{font-size:min(8.55vw,130px);line-height:.96;font-weight:600;letter-spacing:-.046em;margin-left:-.05em}
 .identity p{color:var(--blue);font:italic clamp(27px,3.35vw,51px)/1.15 var(--serif);letter-spacing:-.035em;margin:22px 0 30px}
 .byline{font-size:clamp(16px,1.28vw,20px)}
 .socials{justify-content:flex-start;gap:24px;font-size:16px;margin-top:30px}
 .socials :is(a,button),.reportLink,.roleHead a,.endlinks a,.engineering a,.narrative>a,figcaption a[href$="webp"]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .socials button{display:flex;align-items:center;gap:7px}
-.album{position:relative}.album img{aspect-ratio:1.38;object-position:center 54%}.album figcaption{font-size:15px;padding:14px 86px 0 0;min-height:46px}.album em{color:var(--quiet);font-family:var(--serif)}.album .arrows{position:absolute;right:0;bottom:0}.arrows button{font-size:28px;width:42px;height:44px;line-height:1}
+.arrows button{font-size:28px;width:42px;height:44px;line-height:1}
 .workTop,#beyond .page,#about,footer{border-top:1px solid;padding:38px 0}
 .pageSection:not(#home) h1{font:normal clamp(42px,5vw,78px)/1.03 var(--serif);letter-spacing:-.05em}
 #work,#experience,#beyond,#about{padding-bottom:clamp(64px,8vw,130px)}
@@ -33,7 +33,7 @@ h3,.studyTitle{letter-spacing:-.04em;line-height:1.12}
 .tile:first-child{grid-template-columns:48% 1fr 36px;padding:0 0 35px;border:0;gap:4%}
 .tile:first-child img{aspect-ratio:1.8;object-position:50% 56%}.tile:first-child h3{font-size:clamp(31px,3.7vw,58px);letter-spacing:-.038em;line-height:1.02;margin-top:12px}.tile:first-child .projectState{display:none}
 .roleRow{border-top:1px solid var(--rule);padding:26px 0;display:grid;grid-template-columns:51% 46%;gap:3%}
-.roleHead{display:grid;grid-template-columns:36% 1fr;align-content:start;gap:6px}.roleHead img{display:none}.roleHead a{grid-column:2;color:var(--blue);font-size:15px}.roleHead h3{font-size:23px;font-weight:500}.roleHead p{color:var(--quiet);margin-top:4px}.roleInfo p{max-width:56ch}
+.roleHead{display:grid;grid-template-columns:36% 1fr;align-content:start;gap:6px}.roleHead a{grid-column:2;color:var(--blue);font-size:15px}.roleHead h3{font-size:23px;font-weight:500}.roleHead p{color:var(--quiet);margin-top:4px}.roleInfo p{max-width:56ch}
 .pastimes{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--blue) #dfdfda;scrollbar-width:thin;padding-bottom:28px}
 .pastimes article{flex:0 0 calc(29% - 20px);scroll-snap-align:start;min-width:0}.pastimes button,.running-art{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:4/5;background:var(--blue);color:white}.pastimes img,.running-art svg{height:100%}.pastimes span{position:absolute;bottom:0;right:0;background:var(--paper);padding:4px 9px;color:var(--ink);font-size:14px}.pastimes h3{font-size:24px;margin:18px 0 6px}.pastimes p{font-size:16px}
 .aboutIntro{display:grid;grid-template-columns:55% 35%;justify-content:space-between;align-items:start}.aboutIntro p{margin-top:22px;font:clamp(20px,1.9vw,28px)/1.4 var(--serif);max-width:50ch}.aboutPhoto{width:100%}.aboutPhoto span{display:none}
@@ -56,11 +56,11 @@ dialog button{min-width:44px;font-size:26px;color:white}dialog button:hover{colo
 :is(#photoView,#pastime) :is(img,video){width:100%;height:70dvh;object-fit:contain}
 #pastime .court{width:min(100%,64dvh);aspect-ratio:709/770;background:url(life-25.webp) center 49.3%/100% auto no-repeat}
 @media(max-width:960px){
-.roleHead{grid-template-columns:1fr}.roleHead a{grid-column:1}.roleRow{grid-template-columns:41% 56%}.album img{aspect-ratio:1.05}.album em{display:none}.pastimes article{flex-basis:38%}.flight{max-width:160px}.tile{grid-template-columns:19% 1fr 28px}.projectState{display:none}
+.roleHead{grid-template-columns:1fr}.roleHead a{grid-column:1}.roleRow{grid-template-columns:41% 56%}.pastimes article{flex-basis:38%}.flight{max-width:160px}.tile{grid-template-columns:19% 1fr 28px}.projectState{display:none}
 }
 @media(max-width:760px){
-:root{--top:98px}header .flex{display:grid;grid-template-columns:65px 1fr;gap:0;padding-top:6px}.mark svg{width:59px}.flight{max-width:none;width:100%;padding:0 22px 0 40px;display:grid;align-items:center;height:44px}nav{grid-column:1/-1;font-size:clamp(12px,3.45vw,16px);gap:0}
-.intro,.aboutIntro{display:block}.intro{padding:38px 0 28px}.identity h1{font-size:15vw}.identity p{font-size:7.5vw;margin:16px 0}.socials{margin:19px 0 28px}.album img{aspect-ratio:1.48}.album figcaption{font-size:14px;padding-top:8px}.album .arrows{bottom:4px}
+:root{--top:98px}header .flex{display:grid;grid-template-columns:1fr;gap:0;padding-top:6px}.flight{max-width:none;width:100%;padding:0 22px 0 40px;display:grid;align-items:center;height:44px}nav{grid-column:1/-1;font-size:clamp(12px,3.45vw,16px);gap:0}
+.intro,.aboutIntro{display:block}.intro{padding:38px 0 28px}.identity h1{font-size:15vw}.identity p{font-size:7.5vw;margin:16px 0}.socials{margin:19px 0 28px}
 .workTop,#beyond .page,#about,footer{padding-top:24px}.workTop,#beyond .page{padding-bottom:22px}.tile,.tile:first-child{grid-template-columns:23% 1fr 19px;gap:4%;padding:16px 0}.tile .cover img,.tile:first-child img{aspect-ratio:1}.tile h3,.tile:first-child h3{font-size:clamp(18px,4.8vw,24px);margin-top:3px;line-height:1.12}.projectName small{font-size:13px}.openSign:after{font-size:25px}.pastimes article{flex-basis:72%}.aboutPhoto{margin-top:28px;max-width:420px}
 .roleRow,.overview{display:block}.roleInfo{margin-top:16px}.roleHead h3{font-size:22px}.roleHead p{font-size:16px}.overview ul{margin-bottom:18px}.study{margin-inline:-5.55%;padding:18px 5% 48px}.study table,.mathRows{font-size:14px}.studyTitle{max-width:100%;font-size:34px}.study h2{clear:both}.narrative p{font-size:17px}.boards>div,.photoPair,.hardware,.emGallery>div{grid-template-columns:1fr}.study{overflow-wrap:anywhere}.endlinks a:last-child{text-align:right}
 }
@@ -71,3 +71,43 @@ dialog button{min-width:44px;font-size:26px;color:white}dialog button:hover{colo
 
 #photoView.sideways img{position:absolute;top:calc(12px + var(--landscape)*.28125);left:50%;width:calc(var(--landscape)*.5625);height:var(--landscape);max-height:none;transform:translate(-50%,-50%) rotate(-90deg)}
 .hardware .evidence button:not([data-photo="20"]){display:block;width:100%;position:relative;container-type:inline-size;aspect-ratio:16/9;overflow:hidden}.hardware .evidence button:not([data-photo="20"]) img{position:absolute;top:50%;left:50%;width:56.25cqw;height:100cqw;max-height:none;transform:translate(-50%,-50%) rotate(-90deg)}
+
+.now{max-width:38ch;align-self:center}
+.now h2,.story h2{font:normal clamp(34px,3.2vw,50px)/1.06 var(--serif);letter-spacing:-.045em}
+.now ul{list-style:none;padding:0;margin:1.25em 0 0}
+.now li{font-size:clamp(17px,1.52vw,23px);line-height:1.4;margin-top:1em;text-wrap:pretty}
+.now a:hover{text-decoration:underline;text-underline-offset:4px}
+.aboutPhoto img{aspect-ratio:4/5;object-position:center 38%}
+.story{display:grid;grid-template-columns:30% minmax(0,65ch);border-top:1px solid var(--rule);margin-top:clamp(40px,6vw,90px);padding-top:42px}
+.story h2{font-style:italic;color:var(--blue)}
+.story h3{font:500 clamp(26px,2.3vw,38px)/1.12 Arial,sans-serif}
+.story p{font:clamp(19px,1.55vw,23px)/1.52 var(--serif);margin-top:.8em;text-wrap:pretty}
+.story p+h3{margin-top:1.8em}
+.story p:last-child{color:var(--blue)}
+.roleHead{grid-template-columns:54px 1fr;column-gap:18px}
+.roleHead img{grid-area:1/1/4/2;width:54px;height:54px;object-fit:contain}
+.roleHead small,.roleHead a,.roleHead div{grid-column:2}
+.roleHead img[src="rose.png"]{clip-path:url(#roseMark)}
+.roleHead img[src="nasa.png"]{clip-path:url(#nasaMark)}
+.roleHead img[src="hsfl.png"]{clip-path:circle(46% at 49.8% 50%)}
+.tile[data-project="avionics"] img{object-position:50% 75%}
+.pastimes{position:relative;--frame:clamp(305px,30vw,450px)}
+.pastimes article{flex-basis:calc(var(--frame)*.8)}
+.pastimes article.wide{flex-basis:calc(var(--frame)*1.36)}
+.pastimes button,.running-art{height:var(--frame)}
+.pastimes [data-pastime="0"] img{object-position:82% 52%}
+.pastimes [data-pastime="2"] img{object-position:45% 25%}
+.pastimes [data-pastime="4"] img{object-position:50% 25%}
+.pastimes [data-pastime="6"] img{object-position:50% 94%}
+.pastimes [data-pastime="8"] img{object-position:50% 21%}
+@media(max-width:760px){
+ header .flight{padding-inline:24px}
+ .now{margin:38px 0 18px;max-width:42ch}
+ .now ul{margin-top:15px}.now li{margin-top:12px}
+ .story{display:block;padding-top:26px}.story h2{margin-bottom:28px}
+ .pastimes{--frame:min(74vw,360px)}
+ .pastimes article.wide{flex-basis:min(97%,490px)}
+ .roleHead{grid-template-columns:44px 1fr;column-gap:14px}.roleHead img{width:44px;height:44px}
+ nav{font-size:clamp(11px,3.35vw,16px)}
+}
+.now a{display:block}

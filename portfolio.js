@@ -50,7 +50,7 @@ const projects=[
 ]
 const sports=['Hiking','Volleyball','Badminton','Jiu-Jitsu','Judo','Wrestling','Weightlifting','Running','Rock Climbing']
 const visitedTabs=new Set()
-const tabs=['home','work','experience','beyond','about','contact']
+const tabs=['home','about','work','experience','beyond','contact']
 try{for(const t of JSON.parse(sessionStorage.getItem('portfolioTabsSix')||'[]'))if(tabs.includes(t))visitedTabs.add(t)}catch{}
 const projectAliases={power:'avionics',converter:'pcb',petal:'rascal',outside:'beyond'}
 const sectionTitles={home:'Ezekiel De Guzman. — Portfolio',work:'Selected Work — Portfolio',experience:'Experience — Portfolio',beyond:'Beyond Engineering — Portfolio',about:'About Me — Portfolio',contact:'Get in Touch. — Portfolio'}
@@ -62,7 +62,7 @@ function markSeen(tab){
  try{sessionStorage.setItem('portfolioTabsSix',JSON.stringify([...visitedTabs]))}catch{}
  const meter=document.querySelector('.flight')
  meter.querySelectorAll('.nodes i').forEach((node,i)=>node.classList.toggle('lit',visitedTabs.has(tabs[i])))
- meter.title=visitedTabs.size===tabs.length?'All sections seen — click the rocket to deploy satellite':'Still to explore: '+tabs.filter(t=>!visitedTabs.has(t)).map(t=>t[0].toUpperCase()+t.slice(1)).join(', ')
+ meter.title=visitedTabs.size===tabs.length?'All sections seen — click the rocket to deploy satellite':'Still to explore: '+tabs.filter(t=>!visitedTabs.has(t)).map(t=>t==='work'?'Projects':t[0].toUpperCase()+t.slice(1)).join(', ')
  if(visitedTabs.size===tabs.length&&typeof unlockDeploy==='function')unlockDeploy()
 }
 function setActive(tab){
@@ -123,20 +123,42 @@ function handleHash(smooth=false){
  else goToSection('home',smooth)
 }
 function aboutHTML(){
- return `<div class="hero aboutIntro"><div><h1>About Me</h1>
-<p>I’m competitive enough to try just about any sport and decent enough at most of them to keep coming back. Golf and baseball are the exceptions. Whatever my hips are supposed to do during a swing, they’re keeping it a secret.</p>
-<p>I watched a lot of Vsauce as a kid. I could spend hours going down rabbit holes about space, especially cosmology. That explains the satellites. As for why I picked electrical engineering? Mechanical engineering confused me too much.</p>
-<p>I think people do their best work when they feel comfortable asking questions.</p>
-<p>My dream is to travel the world for engineering. I want to land somewhere new because there’s something to build and a team to build it with. Becoming a mysterious millionaire is also on the list.</p></div>`+'<button class="aboutPhoto" data-photo="28" aria-label="Enlarge portrait"><img loading="lazy" decoding="async" src="28.jpg" alt="Ezekiel De Guzman in front of the NASA flag"></button>'+'</div>'
+ return `<div class="aboutIntro"><div><h1>About Me</h1>
+<p>I'm Ezekiel, an electrical engineering student at the University of Hawaiʻi at Mānoa interested in aerospace and power electronics.</p>
+<p>I spend most of my time building things, learning things, and finding more things to get involved in than I probably should.</p>
+<p>Outside of engineering, I'm competitive enough to try just about any sport and decent enough at most of them to keep coming back.</p></div>
+<button class="aboutPhoto" data-photo="28" aria-label="Enlarge portrait"><img loading="lazy" decoding="async" src="28.jpg" alt="Ezekiel De Guzman in front of the NASA flag"></button></div>
+<section class="story" aria-labelledby="story-heading"><h2 id="story-heading">Story</h2><div>
+<h3>How do I become like him?</h3>
+<p>I've always admired people who seem to have it all figured out. The discipline, the work ethic, and the almost unreasonable confidence that they'll figure something out regardless of how difficult it might be.</p>
+<p>Whenever I meet someone like that, I find myself wondering, <em>how do I become like him?</em></p>
+<p>I used to assume that people who accomplished extraordinary things had very little time for anything else. These days, the people who impress me most are the ones who somehow make time for everything.</p>
+<h3>What if?</h3>
+<p>I almost turned down an opportunity to work at NASA because the gap between what I knew and what I thought I needed to know felt overwhelming.</p>
+<p>I'm glad I went anyway.</p>
+<p>I think about how differently things would've turned out had I said no. It makes me wonder how many other opportunities I've overlooked simply because I didn't think I was ready.</p>
+<p>It's a big reason why I involve myself in so many things. Every conversation, experience, and opportunity has the potential to change the direction of my life.</p>
+<h3>A little perspective</h3>
+<p>I watched a lot of Vsauce growing up. I was fascinated by cosmology, time dilation, relativity, and the sheer scale of the universe.</p>
+<p>Every once in a while, I find myself thinking about how insignificant everything we do is in the grand scheme of things.</p>
+<p>Strangely enough, I find that comforting.</p>
+<p>If we're really that insignificant, what's there to be so afraid of?</p>
+<h3>What's next?</h3>
+<p>I don't think I'll ever reach a point where I'm completely satisfied with what I've accomplished. There's always going to be something else I want to learn, somewhere else I want to go, or someone else I want to become.</p>
+<p>I think I like it that way.</p>
+<p>I still meet people who make me wonder how I can become like them.</p>
+<p><em>I hope I always do.</em></p>
+</div></section>`
 }
 function renderAll(){
  const main=document.querySelector('main')
  main.innerHTML=
   '<div class="pageSection" id="home">'+homeHTML()+'</div>'+
+  '<div class="pageSection" id="about">'+aboutHTML()+'</div>'+
   '<div class="pageSection" id="work">'+workHTML()+'</div>'+
   '<div class="pageSection" id="experience">'+experienceHTML()+'</div>'+
   '<div class="pageSection" id="beyond">'+beyondPage()+'</div>'+
-  '<div class="pageSection" id="about">'+aboutHTML()+'</div>'+
+
   '<footer class="pageSection" id="contact"><h1>Get in touch</h1><a class="email" href="mailto:dgezekiel19@gmail.com">dgezekiel19@gmail.com</a>'+socials(false)+'<a href="#home">Back to top ↑</a></footer>'
 }
 function setupScrollspy(){
@@ -169,31 +191,27 @@ function init(){
  if(location.hash)handleHash(false)
  else setActive('home')
 }
-const photos=[
- ['6136.jpg','Soldering solar cell contacts','HSFL','solar'],
- ['47.jpg','Rover integration','Team RoSE','avionics'],
- ['24.jpg','Presenting at NASA Ames','S3VI','ostem']
-]
-let currentPhoto=0
-function plate(){
- const [src,caption,lab,key]=photos[currentPhoto]
- return '<a href="#'+key+'"><img src="'+src+'" alt="'+caption+'" fetchpriority="high"></a><figcaption><a href="#'+key+'">'+caption+' <em>/ '+lab+'</em></a></figcaption>'
-}
 function homeHTML(){
  return `<div class="intro"><div class="identity"><h1>Ezekiel<br>De Guzman</h1><p>Electrical / Aerospace</p>
  <div class="byline">University of Hawaiʻi at Mānoa<br>Honolulu, Hawaiʻi &nbsp; / &nbsp; Fall ’28</div>
  ${socials(false)}</div>
- <div class="album"><figure aria-live="polite">${plate()}</figure><div class="arrows"><button data-shot="-1" aria-label="Previous photograph">←</button><button data-shot="1" aria-label="Next photograph">→</button></div></div></div>`
+ <aside class="now"><h2>Currently</h2><ul>
+<li><a href="#solar">Developing CubeSat solar panels at Hawaiʻi Space Flight Laboratory.</a></li>
+<li><a href="#management">Leading Team RoSE toward the University Rover Challenge.</a></li>
+<li>Studying electrical engineering at UH Mānoa.</li>
+</ul></aside></div>`
 }
 document.addEventListener('click',e=>{
- let b=e.target.closest('[data-shot],[data-step]')
+ const b=e.target.closest('[data-step]')
  if(!b)return
- if(b.dataset.shot){currentPhoto=(currentPhoto+photos.length+Number(b.dataset.shot))%photos.length;document.querySelector('.album figure').innerHTML=plate()}
- else{let rail=document.querySelector('.pastimes');rail.scrollBy({left:Number(b.dataset.step)*(rail.firstElementChild.offsetWidth+24),behavior:reducedMotion.matches?'auto':'smooth'})}
+ const rail=document.querySelector('.pastimes'),cards=[...rail.children]
+ const next=cards.filter(card=>(card.offsetLeft-rail.scrollLeft)*Number(b.dataset.step)>2)
+ const target=Number(b.dataset.step)>0?next[0]:next.at(-1)
+ if(target)rail.scrollTo({left:target.offsetLeft,behavior:reducedMotion.matches?'auto':'smooth'})
 })
 function tile(i){
  const [id,org,,title]=projects[i],c=cases[id],pic=c[11]
- const src=id==='solar'?'6232.jpg':photoFile(pic[0])
+ const src=id==='solar'?'6232.jpg':id==='avionics'?'18.jpg':photoFile(pic[0])
  return `<a class="tile" data-project="${id}" aria-expanded="false" href="#${id}"><div class="cover"><img loading="lazy" src="${src}" alt=""></div><div class="projectName"><small>${org}</small><h3>${title.replace(' ↗','')}</h3></div><span class="projectState">${c[0]}</span><span class="openSign" aria-hidden="true"></span></a>`
 }
 function workHTML(){
@@ -290,7 +308,7 @@ function beyondPage(){
  return '<div class="page"><h1>Beyond Engineering</h1><div class="arrows"><button data-step="-1" aria-label="Previous activities">←</button><button data-step="1" aria-label="Next activities">→</button></div></div><section class="pastimes" tabindex="0" aria-label="Activities">'+hobbies().map(([ids,caption],i)=>{
  let title=sports[i]
  let art=ids.length?'<button data-pastime="'+i+'" aria-label="Open '+title+' gallery">'+pastimeMedia(ids[0],title)+'<span>'+ids.length+' ↗</span></button>':'<div class="running-art" aria-hidden="true"><svg viewBox="0 0 320 220" fill="none" stroke="currentColor" transform="rotate(-22)">'+[0,8,16,24,32].map(r=>'<rect x="'+(50+r)+'" y="'+(44+r)+'" width="'+(220-2*r)+'" height="'+(132-2*r)+'" rx="'+(66-r)+'"/>').join('')+'<circle cx="192" cy="60" r="5" fill="white"/></svg></div>'
- return '<article>'+art+'<h3>'+title+'</h3><p>'+caption+'</p></article>'
+ return '<article class="'+([1,3,5].includes(i)?'wide':'tall')+'">'+art+'<h3>'+title+'</h3><p>'+caption+'</p></article>'
  }).join('')+'</section><dialog id="pastime"><div><strong></strong><button aria-label="Close gallery">×</button></div><section></section><div><button aria-label="Previous">←</button><small></small><button aria-label="Next">→</button></div></dialog>'
 }
 document.addEventListener('click',event=>{
@@ -313,3 +331,4 @@ document.addEventListener('click',event=>{
  move(0)
  d.showModal()
 })
+
